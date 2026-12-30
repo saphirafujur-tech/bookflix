@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#101014;--panel:#1b1b22;--line:#34343e;--red:#e83e54;--muted:#b3b0bd;--gold:#e5b967;--text:#f7f3ed}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}button,.action{border:1px solid var(--line);border-radius:10px;padding:9px 15px;background:var(--panel);color:var(--text);text-decoration:none}button:hover,.action:hover{border-color:var(--red)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.primary{background:var(--red);border-color:var(--red);color:white;font-weight:700}
+main{max-width:1450px;margin:auto;padding:clamp(16px,4vw,48px)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:clamp(26px,4vw,44px);font-weight:850;letter-spacing:-.06em;color:var(--red)}.muted,small{color:var(--muted)}h1,h2,h3,p{margin:0}h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav button[aria-selected=true]{background:var(--red);border-color:var(--red)}
+.hero{margin-top:20px;min-height:240px;padding:clamp(22px,4vw,46px);border:1px solid #55313b;border-radius:22px;background:radial-gradient(ellipse at 85% 20%,#823446 0%,transparent 55%),linear-gradient(120deg,#30202a,#17151b);display:flex;align-items:center;gap:24px;overflow:hidden}
+.heroText{flex:1;min-width:0}.hero h1{font:normal clamp(30px,5vw,62px)/1.08 Georgia,serif;margin:8px 0;overflow-wrap:anywhere}.kicker{color:var(--gold);font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.hero img{width:clamp(85px,15vw,180px);aspect-ratio:2/3;object-fit:cover;border-radius:9px;box-shadow:0 12px 30px #0008}.hero .action{margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{display:block;color:var(--gold);font-size:clamp(20px,3vw,32px)}.stat span{font-size:.85rem;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}.tools input{flex:1;min-width:150px}input,select,textarea{background:#24242d;border:1px solid #454550;border-radius:9px;padding:10px;color:var(--text);max-width:100%}textarea{width:100%;min-height:100px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:16px}.book{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}.cover{aspect-ratio:2/3;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#603347,#30263b 60%,#442e32);position:relative}.cover img{width:100%;height:100%;object-fit:cover}.placeholder{padding:12px;font:clamp(16px,2vw,24px)/1.15 Georgia,serif;text-align:center;overflow-wrap:anywhere;color:#f4dfbb}.bookInfo{padding:10px;overflow-wrap:anywhere}.bookInfo strong{display:block;line-height:1.25}.bookInfo small{display:block;margin-top:3px}.badge{display:inline-block;font-size:.73rem;border-radius:20px;padding:3px 8px;background:#34303a;color:#f0d7b3;margin-top:6px}
+.bingo{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.tile{min-height:90px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left}.tile.done{background:#294637;border-color:#48765a}.tile strong,.tile small{display:block}.calendar{display:grid;gap:8px}.entry{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;width:min(560px,calc(100% - 24px));max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#0009}label{display:block;margin:10px 0 4px;font-weight:600}form input:not([type=checkbox]),form select{width:100%}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.checks label{font-weight:400;font-size:.9rem;display:flex;align-items:center;gap:6px;margin:2px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.error{color:#ff9eaa;white-space:pre-wrap}.sectionTitle{margin:22px 0 10px} [hidden]{display:none!important}
+@media(max-width:540px){.stats{grid-template-columns:repeat(2,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{gap:12px;min-height:170px}.hero img{width:78px}.checks{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="top"><div><div class="brand">BOOKFLIX</div><small>Biblioteca personal · Wikinomo Cozy</small></div><div class="actions"><a class="action" href="https://app.notion.com/p/316a90753e178030916cd445ddad70e9" target="_blank" rel="noopener">Notion ↗</a><button class="primary" id="newBook">+ Nuevo libro</button></div></div>
+<div class="hero"><div class="heroText"><div class="kicker" id="heroLabel">Tu biblioteca</div><h1 id="heroTitle">Tu próxima lectura</h1><p class="muted" id="heroAuthor">Cargando tus libros de Notion…</p><button id="heroOpen" hidden>Ver ficha</button></div><img id="heroCover" hidden alt=""></div>
+<div class="stats"><div class="stat"><strong id="readCount">—</strong><span>Libros leídos</span></div><div class="stat"><strong id="pageCount">—</strong><span>Páginas leídas</span></div><div class="stat"><strong id="progressCount">—</strong><span>En progreso</span></div><div class="stat"><strong id="bingoCount">—</strong><span>Categorías bingo cubiertas</span></div></div>
+<nav aria-label="Secciones"><button data-tab="shelf" aria-selected="true">Estantería</button><button data-tab="bingo">Bingo literario</button><button data-tab="az">Reto A-Z</button><button data-tab="calendar">Calendario</button><button id="refresh">Actualizar</button></nav>
+<p id="status" role="status" class="muted"></p><p id="error" role="alert" class="error"></p>
+<section id="shelfPanel"><h2 class="sectionTitle">Estantería</h2><div class="tools"><input id="search" type="search" placeholder="Buscar título o autor" aria-label="Buscar libros"><select id="filter" aria-label="Filtrar por progreso"><option value="">Todos los estados</option><option>Sin empezar</option><option>En progreso</option><option>Listo</option></select></div><div id="shelf" class="shelf"></div><button id="more" hidden>Cargar más</button></section>
+<section id="bingoPanel" hidden><h2 class="sectionTitle">Bingo literario</h2><p class="muted">Las categorías cubiertas corresponden a libros marcados como Listo entre las fichas cargadas.</p><div id="bingo" class="bingo"></div><div id="bingoBooks" class="shelf"></div></section>
+<section id="azPanel" hidden><h2 class="sectionTitle">Reto A-Z</h2><p class="muted">Se agrupan las fichas por la propiedad Reto A-Z de Notion.</p><div id="az" class="bingo"></div><div id="azBooks" class="shelf"></div></section>
+<section id="calendarPanel" hidden><h2 class="sectionTitle">Calendario lector</h2><div id="calendar" class="calendar"></div></section>
+</main>
+<dialog id="editor"><form id="bookForm"><h2 id="editorTitle">Ficha</h2><div id="fields"></div><label for="coverUrl">URL HTTPS de portada nueva (opcional)</label><input id="coverUrl" type="url" placeholder="https://…"><small>Si la indicas, sustituirá los archivos de la propiedad Portada.</small><p id="formError" class="error" role="alert"></p><div class="actions"><button type="submit" class="primary" id="save">Guardar en Notion</button><button type="button" id="cancel">Cancelar</button><a id="notionLink" class="action" target="_blank" rel="noopener" hidden>Abrir en Notion ↗</a></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let rows=[],fields=[],cursor=null,busy=false,editing=null,original={},active='shelf';
+function el(tag,txt,cls){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x}
+function safeUrl(s){try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
+function msg(s,err=''){$('status').textContent=s;$('error').textContent=err}
+function get(r,k){return r.values[k]??''}
+function title(r){return get(r,'Título')||'Sin título'}
+function card(r){
+ const b=el('button',null,'book');b.type='button';b.onclick=()=>openEditor(r);
+ const c=el('div',null,'cover'),url=safeUrl(r.cover);
+ const fallback=()=>c.replaceChildren(el('div',title(r),'placeholder'));
+ if(url){const img=el('img');img.alt='';img.loading='lazy';img.src=url;img.onerror=fallback;c.append(img)}else fallback();
+ const d=el('div',null,'bookInfo');d.append(el('strong',title(r)),el('small',get(r,'Autor')||'Autor sin indicar'));
+ if(get(r,'Progreso'))d.append(el('span',get(r,'Progreso'),'badge'));
+ if(r.rating)d.append(el('small','⭐ '+r.rating));
+ b.append(c,d);return b
+}
+function showCards(target,list){const box=$(target);box.replaceChildren();list.forEach(r=>box.append(card(r)));if(!list.length)box.append(el('p','No hay fichas para mostrar.','muted'))}
+function renderShelf(){const q=$('search').value.toLocaleLowerCase().trim(),f=$('filter').value;showCards('shelf',rows.filter(r=>(!f||get(r,'Progreso')===f)&&(!q||(title(r)+' '+get(r,'Autor')).toLocaleLowerCase().includes(q))))}
+function tiles(target,items,select){const box=$(target);box.replaceChildren();items.forEach(item=>{const b=el('button',null,'tile'+(item.count?' done':''));b.append(el('strong',item.name),el('small',item.count+' libros leídos'));b.onclick=()=>select(item.name);box.append(b)})}
+function render(){
+ const read=rows.filter(r=>get(r,'Progreso')==='Listo'),inProgress=rows.filter(r=>get(r,'Progreso')==='En progreso');
+ $('readCount').textContent=read.length;$('pageCount').textContent=read.reduce((s,r)=>s+(Number(get(r,'Páginas'))||0),0).toLocaleString('es');
+ $('progressCount').textContent=inProgress.length;
+ const categories=fields.find(f=>f.name==='Bingo')?.options||[];
+ const done=new Set(read.flatMap(r=>get(r,'Bingo')||[]));$('bingoCount').textContent=done.size+'/'+categories.length;
+ const hero=inProgress[0]||rows[0];$('heroLabel').textContent=inProgress.length?'Leyendo ahora':'Tu biblioteca';
+ $('heroTitle').textContent=hero?title(hero):'Tu próxima lectura';$('heroAuthor').textContent=hero?(get(hero,'Autor')||'Autor sin indicar'):'Añade tu primer libro para empezar.';
+ $('heroOpen').hidden=!hero;$('heroOpen').onclick=()=>hero&&openEditor(hero);
+ const cover=safeUrl(hero?.cover);$('heroCover').hidden=!cover;if(cover){$('heroCover').src=cover;$('heroCover').onerror=()=>$('heroCover').hidden=true}else $('heroCover').removeAttribute('src');
+ renderShelf();
+ tiles('bingo',categories.map(name=>({name,count:read.filter(r=>(get(r,'Bingo')||[]).includes(name)).length})),name=>showCards('bingoBooks',rows.filter(r=>(get(r,'Bingo')||[]).includes(name))));
+ $('bingoBooks').replaceChildren();
+ const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+ tiles('az',letters.map(name=>({name,count:read.filter(r=>String(get(r,'Reto A-Z')).toUpperCase()===name).length})),name=>showCards('azBooks',rows.filter(r=>String(get(r,'Reto A-Z')).toUpperCase()===name)));
+ $('azBooks').replaceChildren();
+ const cal=$('calendar');cal.replaceChildren();
+ const dated=rows.filter(r=>get(r,'Fecha de inicio')||get(r,'Fecha final')).sort((a,b)=>String(get(a,'Fecha de inicio')||get(a,'Fecha final')).localeCompare(String(get(b,'Fecha de inicio')||get(b,'Fecha final'))));
+ dated.forEach(r=>{const d=el('div',null,'entry'),info=el('div');info.append(el('strong',title(r)),el('div',[get(r,'Fecha de inicio'),get(r,'Fecha final')].filter(Boolean).join(' → '),'muted'));const b=el('button','Ver');b.onclick=()=>openEditor(r);d.append(info,b);cal.append(d)});
+ if(!dated.length)cal.append(el('p','No hay fechas de lectura en las fichas cargadas.','muted'));
+}
+function load(reset){
+ if(busy)return;busy=true;$('refresh').disabled=true;$('more').disabled=true;msg('Consultando Notion…');
+ if(reset){rows=[];cursor=null}
+ google.script.run.withSuccessHandler(r=>{
+  fields=r.fields;const seen=new Set(rows.map(x=>x.id));rows.push(...r.rows.filter(x=>!seen.has(x.id)));cursor=r.next;busy=false;$('refresh').disabled=false;$('more').disabled=false;$('more').hidden=!cursor;render();
+  msg(rows.length+' fichas cargadas'+(cursor?' · Carga más para completar las estadísticas.':' · Biblioteca cargada.'));
+ }).withFailureHandler(e=>{busy=false;$('refresh').disabled=false;$('more').disabled=false;$('more').hidden=!cursor;msg('','No se pudo leer Notion. '+(e.message||e));}).listBooks(cursor);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ active=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ ['shelf','bingo','az','calendar'].forEach(k=>$(k+'Panel').hidden=k!==active);
+});
+function openEditor(r){
+ editing=r||null;original=r?r.values:{};$('editorTitle').textContent=r?'Editar libro':'Nuevo libro';$('fields').replaceChildren();$('formError').textContent='';$('coverUrl').value='';
+ $('notionLink').hidden=!r;if(r)$('notionLink').href=safeUrl(r.url)||'https://app.notion.com/';
+ fields.forEach((f,i)=>{
+  if(!['title','rich_text','number','select','status','multi_select','date'].includes(f.type))return;
+  const box=el('div'),lab=el('label',f.name);lab.htmlFor='f'+i;box.append(lab);
+  const v=original[f.name];
+  if(f.type==='multi_select'){
+   const group=el('div',null,'checks');group.id='f'+i;
+   f.options.forEach(o=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=o;c.checked=Array.isArray(v)&&v.includes(o);l.append(c,document.createTextNode(o));group.append(l)});box.append(group);
+  }else{
+   let input;
+   if(f.type==='select'||f.type==='status'){input=el('select');if(f.type==='select')input.append(new Option('Sin seleccionar',''));f.options.forEach(o=>input.append(new Option(o,o)))}
+   else if(f.name==='Reseña'){input=el('textarea');input.maxLength=1900}
+   else{input=el('input');input.type=f.type==='number'?'number':f.type==='date'?'date':'text';if(f.type==='number'){input.min='0';input.step='any'}else if(f.type!=='date')input.maxLength=1900}
+   input.id='f'+i;input.value=v==null?'':String(v);if(f.type==='title')input.required=true;box.append(input);
+  }$('fields').append(box)
+ });$('editor').showModal()
+}
+$('bookForm').onsubmit=e=>{
+ e.preventDefault();if(busy)return;const values={};
+ fields.forEach((f,i)=>{const x=$('f'+i);if(!x)return;const v=f.type==='multi_select'?[...x.querySelectorAll('input:checked')].map(c=>c.value):x.value;
+ if(!editing||JSON.stringify(v)!==JSON.stringify(original[f.name]??(f.type==='multi_select'?[]:'')))values[f.name]=v;});
+ const url=$('coverUrl').value.trim();if(url&&!safeUrl(url)){$('formError').textContent='Usa una URL HTTPS válida.';return}
+ busy=true;$('save').disabled=true;$('cancel').disabled=true;$('formError').textContent='Guardando…';
+ google.script.run.withSuccessHandler(r=>{busy=false;$('save').disabled=false;$('cancel').disabled=false;$('editor').close();const n=rows.findIndex(x=>x.id===r.id);if(n<0)rows.unshift(r);else rows[n]=r;render();msg('Guardado en Notion.');}).withFailureHandler(err=>{busy=false;$('save').disabled=false;$('cancel').disabled=false;$('formError').textContent='No se pudo confirmar el guardado. Comprueba Notion antes de repetir. '+(err.message||err);}).saveBook(editing?editing.id:'',values,url);
+};
+$('editor').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('cancel').onclick=()=>$('editor').close();$('newBook').onclick=()=>{if(fields.length&&!busy)openEditor(null);else msg('Conecta Notion y carga la biblioteca antes de añadir libros.')};
+$('search').oninput=renderShelf;$('filter').onchange=renderShelf;$('refresh').onclick=()=>load(true);$('more').onclick=()=>load(false);
+load(true);
+</script></body></html>
