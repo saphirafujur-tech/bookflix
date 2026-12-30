@@ -86,6 +86,7 @@ function saveBook(id,values,coverUrl) {
   if(id){
     if(!/^[a-f0-9-]{32,36}$/i.test(id))throw new Error('ID no válido.');
     const current=requestNotion_('pages/'+id,'get');
+    if(coverUrl && (((current.properties||{}).Portada||{}).files||[]).length) throw new Error('Esta ficha ya tiene portada. Cámbiala en Notion para conservar sus archivos.');
     const norm=s=>String(s||'').replace(/-/g,'').toLowerCase();
     if(norm((current.parent||{}).data_source_id)!==norm(source))throw new Error('La ficha no pertenece a Bookflix.');
     if(!Object.keys(props).length)return row_(current,fields);
