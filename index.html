@@ -1,192 +1,105 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bookflix</title>
-
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookflix · Biblioteca personal</title>
 <style>
-body{
-margin:0;
-font-family:Arial, sans-serif;
-background:#0b0b0b;
-color:white;
-}
-
-header{
-text-align:center;
-padding:30px;
-}
-
-header h1{
-color:#ff1e3c;
-font-size:48px;
-margin:0;
-}
-
-.section{
-padding:20px 40px;
-}
-
-.cards{
-display:flex;
-gap:20px;
-flex-wrap:wrap;
-}
-
-.card{
-background:#1a1a1a;
-padding:20px;
-border-radius:12px;
-flex:1;
-min-width:150px;
-text-align:center;
-box-shadow:0 0 10px rgba(0,0,0,0.5);
-}
-
-#shelf{
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-}
-
-.book{
-width:140px;
-background:#1a1a1a;
-border-radius:10px;
-overflow:hidden;
-}
-
-.book img{
-width:100%;
-height:200px;
-object-fit:cover;
-}
-
-.book-title{
-padding:8px;
-font-size:14px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
-gap:15px;
-}
-
-.bingo{
-background:#1a1a1a;
-padding:20px;
-border-radius:10px;
-text-align:center;
-}
-
-input,button{
-padding:8px;
-margin:5px;
-border-radius:6px;
-border:none;
-}
-
-button{
-background:#ff1e3c;
-color:white;
-cursor:pointer;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>🎬 BOOKFLIX</h1>
-<p>Tu biblioteca personal</p>
-</header>
-
-<div class="section">
-<h2>📊 Dashboard</h2>
-<div class="cards">
-<div class="card"><h3 id="totalBooks">0</h3><p>Libros</p></div>
-<div class="card"><h3>0</h3><p>Páginas</p></div>
-<div class="card"><h3>0.0</h3><p>Valoración</p></div>
-</div>
-</div>
-
-<div class="section">
-<h2>❤️ Estantería</h2>
-
-<form onsubmit="addBook(event)">
-<input id="title" placeholder="Título" required>
-<input id="cover" placeholder="URL portada">
-<button>Añadir</button>
-</form>
-
-<div id="shelf"></div>
-</div>
-
-<div class="section">
-<h2>🎯 Bingo Literario</h2>
-<div class="grid">
-<div class="bingo">+500 páginas</div>
-<div class="bingo">Clásico</div>
-<div class="bingo">Sci‑Fi</div>
-<div class="bingo">Misterio</div>
-<div class="bingo">Romance</div>
-<div class="bingo">No ficción</div>
-</div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
+*{box-sizing:border-box}body{margin:0;background:#191719;color:#f5ece5;font:16px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:20px}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button,input,select,textarea{border:1px solid #55434a;border-radius:9px;padding:9px 12px;background:#30272b;color:inherit}button:hover{border-color:#f58c87}.primary{background:#a83240;border-color:#c64e57;color:white}.hero{padding:clamp(25px,6vw,65px);border:1px solid #68404a;border-radius:20px;background:radial-gradient(ellipse at 85% 20%,#84392e,#3b2027 43%,#20171b 85%);box-shadow:0 12px 30px #0005}.hero h1{font:700 clamp(38px,8vw,82px)/1 Georgia,serif;color:#ffad98;letter-spacing:.03em;margin:8px 0}.eyebrow{letter-spacing:.16em;font-size:.75rem;color:#ffc6ab}.muted,small{color:#c6b6b9}h2{font:normal 1.65rem Georgia,serif;margin:0 0 12px}section{margin:25px 0;padding:19px;border:1px solid #44353c;border-radius:16px;background:#231e21}.stats,.shelf,.bingo{display:grid;gap:12px}.stats{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:16px}.stat,.tile{padding:14px;border:1px solid #4d383e;border-radius:12px;background:#302529}.stat b{display:block;color:#ffb596;font:normal 2rem Georgia,serif}.nav,.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:15px 0}.nav a{color:#f5b09c;text-decoration:none;padding:6px 10px}.shelf{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.book{padding:0;text-align:left;overflow:hidden;background:#302529}.cover{aspect-ratio:2/3;display:grid;place-items:center;background:linear-gradient(145deg,#623237,#2d2027);overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.cover span{font:1.2rem Georgia,serif;padding:12px;text-align:center}.info{padding:11px;overflow-wrap:anywhere}.info strong,.info small{display:block}.gold{color:#ffc979}.bingo{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.tile.done{background:#58323a;border-color:#bd6369}.tile{font-size:.9rem}.rank li{padding:5px}.rank button{padding:4px 8px}dialog{background:#282124;color:inherit;border:1px solid #71515a;border-radius:16px;width:min(560px,calc(100% - 20px));max-height:90vh;overflow:auto;padding:20px}dialog::backdrop{background:#0009}label{display:block;margin:10px 0 4px}form input:not([type=checkbox]),form select,textarea{width:100%}textarea{min-height:75px}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.checks label{margin:0;font-size:.9rem}.error{color:#ffb5a5} [hidden]{display:none!important}
+</style></head><body><main>
+<header class="hero"><div class="eyebrow">📚 BIBLIOTECA PERSONAL</div><h1>BOOKFLIX</h1><p>Tu sistema lector estilo Netflix ✨</p></header>
+<nav class="nav"><a href="#dashboard">Dashboard</a><a href="#shelfSection">Estantería</a><a href="#ranking">Top lector</a><a href="#bingoSection">Bingo</a><a href="#calendar">Calendario</a></nav>
+<section id="dashboard"><h2>📊 Dashboard lector</h2><label> Año de lectura <input id="year" type="number" min="1900" max="2100"></label>
+<div class="stats"><div class="stat"><b id="count">0</b>Libros leídos</div><div class="stat"><b id="average">—</b>Nota media / 5</div><div class="stat"><b id="pages">0</b>Páginas</div><div class="stat"><b id="bingoCount">0</b>Categorías bingo</div></div></section>
+<section id="shelfSection"><h2>📚 Mi estantería</h2><div class="tools"><button id="add" class="primary">+ Añadir libro</button><input id="search" type="search" placeholder="Buscar título o autor"><select id="statusFilter"><option value="">Todos los estados</option><option>Sin empezar</option><option>En progreso</option><option>Listo</option></select></div><p id="message" role="status" class="muted"></p><div id="shelf" class="shelf"></div></section>
+<section id="ranking"><h2>🏆 Top lector</h2><div class="tools"><select id="mode" aria-label="Periodo"><option value="year">Año</option><option value="month">Mes</option></select><input id="month" type="month" hidden aria-label="Mes"></div><p id="winner" class="gold"></p><ol id="top" class="rank"></ol><small id="rankNote"></small></section>
+<section id="bingoSection"><h2>🎯 Bingo literario</h2><p class="muted">Categorías de tus lecturas del año seleccionado.</p><div id="bingo" class="bingo"></div><h2 style="margin-top:20px">🔤 Reto A-Z</h2><p id="az"></p></section>
+<section id="calendar"><h2>📅 Calendario lector</h2><div id="dates"></div></section>
+<footer class="muted">Bookflix · Conexión con Notion mediante Apps Script.</footer>
+</main>
+<dialog id="editor"><form id="form"><h2 id="editorTitle">Libro</h2>
+<label>Título<input id="title" required maxlength="250"></label>
+<label>Autor<input id="author"></label>
+<label>Progreso<select id="progress"><option>Sin empezar</option><option>En progreso</option><option>Listo</option></select></label>
+<label>Páginas<input id="pagesEdit" type="number" min="0"></label>
+<label>Fecha de inicio<input id="start" type="date"></label><label>Fecha final<input id="end" type="date"></label>
+<fieldset style="border:1px solid #55434a;border-radius:12px;margin:14px 0"><legend>⭐ Rúbrica de lectura</legend><div id="rubric"></div><p id="preview" class="gold" aria-live="polite"></p></fieldset>
+<label>Bingo literario</label><div id="categories" class="checks"></div>
+<label>Reto A-Z<input id="azEdit" maxlength="1" placeholder="Letra opcional"></label>
+<label>Reseña<textarea id="review"></textarea></label>
+<label>Frase de inicio<textarea id="quoteStart"></textarea></label><label>Frase final<textarea id="quoteEnd"></textarea></label>
+<label>URL HTTPS de portada<input id="cover" type="url" placeholder="https://…"></label><small>La portada se añade si la ficha no tiene una en Notion.</small>
+<p id="error" class="error" role="alert"></p><div class="tools"><button type="submit" class="primary" id="save">Guardar en Notion</button><button type="button" id="cancel">Cancelar</button><a id="notionLink" target="_blank" rel="noopener" hidden>Abrir en Notion</a></div>
+</form></dialog>
 <script>
-const firebaseConfig={
-apiKey:"TU_API_KEY",
-authDomain:"TU_PROYECTO.firebaseapp.com",
-projectId:"TU_PROYECTO",
-storageBucket:"TU_PROYECTO.appspot.com",
-messagingSenderId:"XXXX",
-appId:"XXXX"
-};
-
-firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore();
-
-function addBook(e){
-e.preventDefault();
-const title=document.getElementById("title").value;
-const cover=document.getElementById("cover").value;
-
-db.collection("books").add({
-title,
-cover,
-createdAt:new Date()
-});
-
-e.target.reset();
+const $=id=>document.getElementById(id);
+const criteria=['📖 Trama / Argumento','👥 Personajes','✒️ Técnica / Estilo','💥 Impacto / Mensaje'];
+const fields={title:'Título',author:'Autor',progress:'Progreso',pagesEdit:'Páginas',start:'Fecha de inicio',end:'Fecha final',review:'Reseña',quoteStart:'Frase de inicio',quoteEnd:'Frase final'};
+let books=[],schema=[],editing=null,busy=false;
+function node(tag,t,cls){const n=document.createElement(tag);if(t!=null)n.textContent=t;if(cls)n.className=cls;return n}
+function options(name){return (schema.find(f=>f.name===name)||{}).options||[]}
+function score(v){const a=criteria.map(k=>{const m=String(v[k]||'').match(/^([1-5])/);return m?Number(m[1]):0});return a.every(x=>x>0)?a.reduce((p,c)=>p+c,0)/4:null}
+function format(n){return n==null?'—':n.toFixed(2).replace('.',',')}
+function safeUrl(s){try{let u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+$('year').value=today().slice(0,4);$('month').value=today().slice(0,7);
+function message(t){$('message').textContent=t}
+function buildFields(){
+ const box=$('rubric');box.replaceChildren();
+ criteria.forEach(k=>{const l=node('label',k),s=node('select');s.dataset.field=k;s.append(new Option('Sin puntuar',''));options(k).sort((a,b)=>parseInt(a)-parseInt(b)).forEach(o=>s.append(new Option(o,o)));s.onchange=preview;l.append(s);box.append(l)});
 }
-
-db.collection("books").orderBy("createdAt","desc")
-.onSnapshot(snapshot=>{
-const shelf=document.getElementById("shelf");
-shelf.innerHTML="";
-let count=0;
-
-snapshot.forEach(doc=>{
-const b=doc.data();
-count++;
-
-shelf.innerHTML+=`
-<div class="book">
-<img src="${b.cover || 'https://via.placeholder.com/150x200?text=Libro'}">
-<div class="book-title">${b.title}</div>
-</div>
-`;
-});
-
-document.getElementById("totalBooks").textContent=count;
-});
-</script>
-
-</body>
-</html>
+function readScores(){return Object.fromEntries([...$('rubric').querySelectorAll('select')].map(n=>[n.dataset.field,n.value]))}
+function preview(){const n=score(readScores());$('preview').textContent=n==null?'Completa los cuatro criterios.':'⭐ '+format(n)+' / 5'}
+function openBook(b){
+ if(busy)return;editing=b||null;const v=b?.values||{};
+ $('editorTitle').textContent=b?'Editar libro':'Nuevo libro';
+ Object.entries(fields).forEach(([id,k])=>$(id).value=v[k]??(id==='progress'?'Sin empezar':''));
+ $('azEdit').value=v['Reto A-Z']||'';$('cover').value='';
+ $('rubric').querySelectorAll('select').forEach(n=>{const val=v[n.dataset.field]||'';if(val&&![...n.options].some(o=>o.value===val))n.append(new Option(val,val));n.value=val});preview();
+ $('categories').querySelectorAll('input').forEach(c=>c.checked=(v.Bingo||[]).includes(c.value));
+ $('notionLink').hidden=!safeUrl(b?.url);if(safeUrl(b?.url))$('notionLink').href=safeUrl(b.url);
+ $('error').textContent='';$('editor').showModal();
+}
+function render(){
+ const year=$('year').value,q=$('search').value.toLowerCase(),state=$('statusFilter').value;
+ const finished=books.filter(b=>b.values.Progreso==='Listo'&&String(b.values['Fecha final']||'').startsWith(year));
+ const scores=finished.map(b=>score(b.values)).filter(n=>n!==null);
+ $('count').textContent=finished.length;$('average').textContent=format(scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null);
+ $('pages').textContent=finished.reduce((a,b)=>a+(Number(b.values['Páginas'])||0),0);
+ const used=new Set(finished.flatMap(b=>b.values.Bingo||[]));$('bingoCount').textContent=used.size;
+ const shelf=$('shelf');shelf.replaceChildren();
+ books.filter(b=>(!state||b.values.Progreso===state)&&(!q||[b.values['Título'],b.values.Autor].join(' ').toLowerCase().includes(q))).forEach(b=>{
+ const v=b.values,card=node('button',null,'book'),c=node('div',null,'cover');
+ if(safeUrl(b.cover)){const img=node('img');img.src=safeUrl(b.cover);img.alt='';img.loading='lazy';img.onerror=()=>c.replaceChildren(node('span',v['Título']));c.append(img)}else c.append(node('span',v['Título']));
+ const info=node('div',null,'info');info.append(node('strong',v['Título']),node('small',v.Autor||''),node('div',score(v)==null?'Sin valorar':'⭐ '+format(score(v)),'gold'),node('small',v.Progreso||''));
+ card.append(c,info);card.onclick=()=>openBook(b);shelf.append(card);
+ });
+ if(!shelf.children.length)shelf.append(node('p','No hay libros para mostrar.','muted'));
+ const monthly=$('mode').value==='month';$('month').hidden=!monthly;
+ const period=monthly?$('month').value:year;
+ const ranked=books.filter(b=>b.values.Progreso==='Listo'&&period&&String(b.values['Fecha final']||'').startsWith(period)&&score(b.values)!==null).sort((a,b)=>score(b.values)-score(a.values)||String(a.values['Título']).localeCompare(String(b.values['Título']),'es'));
+ $('top').replaceChildren();$('winner').textContent=ranked.length?'🏆 '+ranked.filter(b=>score(b.values)===score(ranked[0].values)).map(b=>b.values['Título']).join(' · ')+' · '+format(score(ranked[0].values)):'Sin lecturas puntuadas en este periodo.';
+ ranked.slice(0,10).forEach(b=>{const li=node('li'),btn=node('button',b.values['Título']);btn.onclick=()=>openBook(b);li.append(btn,document.createTextNode(' · '+format(score(b.values))));$('top').append(li)});
+ $('rankNote').textContent='Se usa Fecha final y la media de los cuatro criterios.';
+ $('bingo').replaceChildren();options('Bingo').forEach(k=>$('bingo').append(node('div',(used.has(k)?'✓ ':'○ ')+k,'tile'+(used.has(k)?' done':''))));
+ const letters=new Set(finished.map(b=>String(b.values['Reto A-Z']||'').toUpperCase()));$('az').textContent=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>letters.has(c)?'✓'+c:c).join(' · ');
+ $('dates').replaceChildren();books.filter(b=>String(b.values['Fecha final']||b.values['Fecha de inicio']||'').startsWith(year)).sort((a,b)=>String(a.values['Fecha final']||a.values['Fecha de inicio']).localeCompare(String(b.values['Fecha final']||b.values['Fecha de inicio']))).forEach(b=>$('dates').append(node('p',(b.values['Fecha final']||b.values['Fecha de inicio'])+' · '+b.values['Título'])));
+}
+function callList(cursor){google.script.run.withSuccessHandler(r=>{
+ schema=r.fields;books.push(...r.rows);if(r.next){callList(r.next);return}
+ buildFields();$('categories').replaceChildren();options('Bingo').forEach(k=>{const l=node('label'),c=node('input');c.type='checkbox';c.value=k;l.append(c,document.createTextNode(' '+k));$('categories').append(l)});
+ render();message(books.length+' libros cargados de Notion.');
+}).withFailureHandler(e=>message('Error de Notion: '+(e.message||e))).listBooks(cursor)}
+$('add').onclick=()=>openBook(null);$('cancel').onclick=()=>$('editor').close();
+$('editor').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('form').onsubmit=e=>{
+ e.preventDefault();if(busy)return;
+ const v={};Object.entries(fields).forEach(([id,k])=>v[k]=$(id).value);
+ Object.assign(v,readScores());v.Bingo=[...$('categories').querySelectorAll('input:checked')].map(c=>c.value);
+ v['Reto A-Z']=$('azEdit').value.trim().toUpperCase();
+ if(v['Reto A-Z']&&!options('Reto A-Z').includes(v['Reto A-Z'])){$('error').textContent='Esa letra no está creada en la opción Reto A-Z de Notion. Añádela allí primero.';return}
+ const cover=$('cover').value.trim();if(cover&&!safeUrl(cover)){$('error').textContent='Introduce una URL HTTPS válida.';return}
+ if(editing)Object.keys(v).forEach(k=>{if(String(v[k]??'')===String(editing.values[k]??''))delete v[k]});
+ busy=true;$('save').disabled=true;$('cancel').disabled=true;
+ google.script.run.withSuccessHandler(b=>{busy=false;$('save').disabled=false;$('cancel').disabled=false;let i=books.findIndex(x=>x.id===b.id);if(i<0)books.unshift(b);else books[i]=b;$('editor').close();render();message('Guardado en Notion.')}).withFailureHandler(e=>{busy=false;$('save').disabled=false;$('cancel').disabled=false;$('error').textContent='Comprueba Notion antes de repetir: '+(e.message||e)}).saveBook(editing?.id||'',v,cover);
+};
+['year','mode','month','statusFilter'].forEach(k=>$(k).onchange=render);$('search').oninput=render;
+if(typeof google!=='undefined'&&google.script&&google.script.run){message('Consultando Notion…');callList(null)}else{message('Abre la aplicación web de Apps Script para conectar con Notion.')}
+</script></body></html>
